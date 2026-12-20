@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOLINIGHT — авторское досье</title>
+<style>
+:root{--bg:#eeede8;--paper:#f9f8f4;--ink:#111;--muted:#686862;--line:#c9c7bf;--red:#c52b27}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit}
+.wrap{width:min(1500px,calc(100% - 112px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.17em;text-transform:uppercase}
+.head-tools{display:flex;align-items:center;gap:18px}.head-tools button{font:inherit;letter-spacing:.12em;text-transform:uppercase;background:#111;color:#fff;border:0;padding:12px 15px;cursor:pointer}.head-tools button:hover{background:var(--red)}\n.brand{font-weight:900;font-size:16px}nav{display:flex;gap:28px}nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.hero{padding:80px 0 62px;display:grid;grid-template-columns:1fr 260px;gap:60px;align-items:end;border-bottom:1px solid var(--ink)}
+.kicker,.no{font-size:11px;letter-spacing:.2em;color:var(--red);font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(100px,15vw,220px);letter-spacing:-.105em;line-height:.72;margin:28px 0 36px;font-weight:900}.wordmark{white-space:nowrap;font-size:clamp(82px,12vw,190px);letter-spacing:-.105em}
+.lead{font-size:21px;line-height:1.5;max-width:850px;margin:0}
+.seal{border:1px solid var(--ink);padding:25px;transform:rotate(2deg);font-size:11px;letter-spacing:.15em;line-height:1.8}.seal strong{display:block;font-size:43px;letter-spacing:-.07em}
+.ticker{border-bottom:1px solid var(--ink);padding:14px 0;white-space:nowrap;overflow:hidden;font-size:11px;font-weight:bold;letter-spacing:.2em;animation:tickerPulse 5s ease-in-out infinite alternate}.ticker i{font-style:normal;color:var(--red);padding:0 24px}
+section{padding:78px 0;border-bottom:1px solid var(--ink)}
+.sec-head{display:grid;grid-template-columns:170px 1fr;gap:35px;margin-bottom:35px}
+h2{font-size:64px;letter-spacing:-.07em;line-height:.9;margin:0}
+.intro{font-size:17px;line-height:1.7;color:#454540;max-width:950px;margin:20px 0 0}
+.profile{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);padding:30px}
+.panel h3{font-size:30px;letter-spacing:-.05em;margin:0 0 15px}.panel p{font-size:15px;line-height:1.7;color:#4f4f49;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{border:1px solid var(--line);padding:20px;background:var(--paper)}.stat b{display:block;font-size:38px;letter-spacing:-.06em}.stat span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.manga{display:grid;grid-template-columns:330px 1fr;gap:55px;align-items:center}
+.cover{height:440px;background:#141414;color:#f2f0e8;padding:27px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;width:350px;height:350px;border:1px solid #aaa;border-radius:50%;left:0;top:90px;box-shadow:0 0 0 34px #ffffff0b,0 0 0 75px #ffffff0b}
+.cover small,.cover strong,.cover em{position:relative}.cover small{letter-spacing:.2em}.cover strong{font-size:54px;line-height:.88;letter-spacing:-.08em}.cover em{font-size:11px;color:#e94a43;letter-spacing:.22em;font-style:normal}
+.manga h3{font-size:54px;letter-spacing:-.07em;margin:0 0 18px}.manga p{font-size:17px;line-height:1.75;color:#454540;max-width:900px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.btn{display:inline-block;text-decoration:none;background:#111;color:#fff;padding:16px 20px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.btn.red{background:var(--red)}.btn:hover{transform:translateY(-2px)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fact{background:var(--paper);border:1px solid var(--line);padding:27px;min-height:260px;display:flex;flex-direction:column;cursor:pointer;transition:.2s}
+.fact:hover{border-color:#111;transform:translateY(-3px)}.fact summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;min-height:205px}.fact summary::-webkit-details-marker{display:none}.fact[open]{grid-column:1/-1;transform:none;border-color:#111}.fact .tag{color:var(--red);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.fact h3{font-size:29px;letter-spacing:-.05em;margin:20px 0 12px}.fact p{font-size:15px;line-height:1.65;color:#4d4d48;margin:0}.fact .openhint{margin-top:auto;padding-top:20px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#777}
+.fact .openhint b{color:var(--red)}
+.detail{background:#171717;color:#f3f1e9;padding:30px;margin:22px -27px -27px;animation:fade .2s}.detail h4{color:#fff}.detail h4{font-size:30px;letter-spacing:-.05em;margin:0 0 12px}.detail p{max-width:1000px;color:#d0cec6;line-height:1.75;font-size:15px}.source{display:inline-block;border:1px solid #aaa;padding:12px 15px;margin:8px 8px 0 0;text-decoration:none;color:white;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.source:hover{background:var(--red);border-color:var(--red)}
+.timeline{border-top:1px solid var(--line)}.entry{display:grid;grid-template-columns:190px 1fr 180px;gap:25px;padding:34px 0;border-bottom:1px solid var(--line)}.entry time{font-size:11px;color:var(--red);letter-spacing:.14em}.entry h3{font-size:26px;margin:0 0 13px}.entry p{font-size:16px;line-height:1.85;color:#555;margin:0 0 12px}.entry .context{font-size:14px;color:#777}.entry a{font-size:10px;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:4px;align-self:start}
+.footer{background:#111;color:#f5f3ec;padding:70px 0 35px}.footer h2{font-size:clamp(75px,10vw,140px);line-height:.78;margin:28px 0 35px}.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.footgrid p{color:#aaa;line-height:1.7;max-width:500px}.footlinks{display:flex;flex-wrap:wrap;gap:10px}.footlinks a{color:#fff;text-decoration:none;border:1px solid #555;padding:17px 19px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.footlinks a:hover{background:var(--red);border-color:var(--red)}.copy{display:flex;justify-content:space-between;border-top:1px solid #444;margin-top:55px;padding-top:18px;color:#777;font-size:10px;letter-spacing:.1em}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tickerPulse{from{letter-spacing:.16em}to{letter-spacing:.25em}}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero .kicker,.hero h1,.hero .lead,.hero .seal{animation:heroIn .8s both}
+.hero h1{animation-delay:.12s}.hero .lead{animation-delay:.22s}.hero .seal{animation-delay:.32s}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.fact{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.fact:hover{box-shadow:0 12px 30px #0000000d}
+.fact[open] .detail{animation:fade .35s ease both}
+.fact .openhint b{display:inline-block;transition:transform .25s}
+.fact[open] .openhint b{transform:rotate(45deg)}
+html.pc-view body{min-width:1120px}
+html.pc-view .wrap{width:calc(100% - 112px);max-width:1500px}
+html.pc-view .hero{grid-template-columns:minmax(0,1fr) 260px}
+html.pc-view .sec-head{grid-template-columns:170px 1fr}
+html.pc-view .profile{grid-template-columns:1.2fr .8fr}
+html.pc-view .manga{grid-template-columns:330px 1fr}
+html.pc-view .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.pc-view .entry{grid-template-columns:190px minmax(0,1fr) 180px}
+html.pc-view .footgrid{grid-template-columns:1fr 1fr}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){.wrap{width:calc(100% - 40px)}nav{display:none}.hero{grid-template-columns:1fr}.seal{max-width:270px}.sec-head{grid-template-columns:1fr}.manga{grid-template-columns:250px 1fr;gap:25px}.cover{height:360px}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.facts,.profile,.footgrid,.manga{grid-template-columns:1fr}.cover{width:280px;height:370px}.entry{grid-template-columns:1fr;gap:10px}.hero h1{font-size:22vw}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){html.pc-view .wrap{width:calc(100% - 112px)}html.pc-view nav{display:flex}html.pc-view .hero{grid-template-columns:minmax(0,1fr) 260px}html.pc-view .sec-head{grid-template-columns:170px 1fr}html.pc-view .manga{grid-template-columns:330px 1fr}html.pc-view .facts{grid-template-columns:repeat(2,minmax(0,1fr))}html.pc-view .entry{grid-template-columns:190px minmax(0,1fr) 180px}html.pc-view .profile{grid-template-columns:1.2fr .8fr}html.pc-view .footgrid{grid-template-columns:1fr 1fr}html.pc-view .hero h1{font-size:clamp(82px,12vw,190px)}}
+
+</style></head>
+<body><div class="wrap">
+<header><div class="brand">HOLINIGHT / DOSSIER</div><nav><a href="#creator">Автор</a><a href="#comic">Манга</a><a href="#facts">Факты</a><a href="#history">Хронология</a></nav><div class="head-tools"><span>Research archive · 2026</span><button id="viewToggle" type="button" aria-pressed="false">ПК-ВЕРСИЯ ↗</button></div></header>
+<div class="hero"><div><div class="kicker">Авторское досье / Webcomic creator</div><h1 class="wordmark">HOLINIGHT</h1><p class="lead">Холинайт — автор веб-комикса «Святая Ночь» (The Holinight). На этой странице собраны сведения об авторе, устройстве его произведения, публикациях, творческой активности и публичных проектах — с переходами к первоисточникам.</p></div><div class="seal">CREATOR FILE<strong>HN—01</strong>Досье автора<br>Источники и подтверждённые факты</div></div>
+<div class="ticker">HOLINIGHT <i>✳</i> СВЯТАЯ НОЧЬ <i>✳</i> THE HOLINIGHT <i>✳</i> CREATOR ARCHIVE <i>✳</i> HOLINIGHT</div>
+
+<section id="creator"><div class="sec-head"><div class="no">01 / CREATOR</div><div><h2>Кто такой<br>Холинайт?</h2><p class="intro">На странице WEBTOON автор указан как Дмитрий Калинов, а на каталогах произведение подписано псевдонимом Holinight. Его публичная деятельность связана прежде всего с авторской мангой «Святая Ночь» и Telegram-каналом, посвящённым этой истории.</p></div></div>
+<div class="profile"><div class="panel"><h3>Автор и публичное присутствие</h3><p><b>Псевдоним:</b> Holinight / Холинайт.</p><p><b>Имя в профиле WEBTOON:</b> Дмитрий Калинов.</p><p><b>Основной проект:</b> «Святая Ночь» / The Holinight — авторский веб-комикс в жанрах фэнтези и триллера.</p><p><b>Публичная площадка:</b> Telegram-канал «Святая Ночь», где публикуются новости проекта, материалы о персонажах, рисунки, ответы на вопросы и ссылки на чтение.</p></div>
+<div class="stats"><div class="stat"><b>2021</b><span>год начала публикации по каталогам</span></div><div class="stat"><b>2</b><span>церкви в центральном конфликте</span></div><div class="stat"><b>57</b><span>глав в каталоге Yomori на момент индексации</span></div><div class="stat"><b>2</b><span>пролога на WEBTOON в 2026</span></div></div></div>
+</section>
+
+<section id="comic"><div class="sec-head"><div class="no">02 / MAIN WORK</div><div><h2>«Святая Ночь»</h2><p class="intro">Главное произведение Холинайта — история о религиозном конфликте, сверхъестественных способностях и персонажах, чьи взгляды и мотивы постепенно раскрываются читателю.</p></div></div>
+<div class="manga"><div class="cover"><small>HOLINIGHT ORIGINAL</small><strong>СВЯТАЯ<br>НОЧЬ</strong><em>THE HOLINIGHT</em></div><div><h3>The Holinight</h3><p>В центре сюжета — две церкви, каждая из которых поклоняется своему Богу. Между ними идёт вражда, а служители используют особые силы — <b>Божьи Дарования</b>. История задаёт вопросы: что представляет собой Дарование, откуда оно берётся и кто способен им обладать? Через жизни разных персонажей, пришедших к вере, сюжет постепенно раскрывает более сложную линию, которая ставит под сомнение первоначальное представление о происходящем. В повествовании сочетаются фэнтези, мистика, триллер и юмор.</p><p>На WEBTOON серия размечена как Fantasy / Thriller. Страница платформы содержит два пролога: первый опубликован 4 сентября 2026 года, второй — 6 октября 2026 года. Для этой версии указан рейтинг Mature (18+).</p><div class="buttons"><a class="btn red" href="https://mangalib.me/ru/manga/svyataya-noc?section=chapters" target="_blank">Читать на MangaLib ↗</a><a class="btn" href="https://www.webtoons.com/en/canvas/the-holinight/list?title_no=1170094" target="_blank">Открыть WEBTOON ↗</a></div></div></div></section>
+
+<section id="facts"><div class="sec-head"><div class="no">03 / DEEP DIVE</div><div><h2>Факты<br>и активность</h2><p class="intro">Нажми на любую карточку — она раскроется без дополнительных скриптов. Внутри находится расширенная справка и ссылка на источник.</p></div></div>
+<div class="facts">
+<details class="fact"><summary><span class="tag">01 / Story world</span><h3>Мир и конфликт</h3><p>Две церкви, два Бога и особые способности, называемые Божьими Дарованиями, формируют основу мира манги.</p><span class="openhint">Открыть подробности <b>＋</b></span></summary><div class="detail"><h4>Мир «Святой Ночи»</h4><p>Официальное описание серии строится вокруг конфликта двух церквей, каждая из которых поклоняется своему Богу. Служители обеих сторон обладают особыми силами — Божьими Дарованиями. История не ограничивается самим противостоянием: в описании отдельно вынесены вопросы о природе Дарований, их происхождении и о том, кто может ими обладать. Через персонажей, пришедших к вере, сюжет постепенно раскрывает более сложную линию и предлагает усомниться в первоначальных представлениях о происходящем. WEBTOON относит произведение к Fantasy и Thriller.</p><a class="source" href="https://www.webtoons.com/en/canvas/the-holinight/list?title_no=1170094" target="_blank" rel="noopener">Источник: WEBTOON</a></div></details>
+<details class="fact"><summary><span class="tag">02 / Characters</span><h3>Персонажи и Q&A</h3><p>В Telegram-канале выходят тематические карточки персонажей и ответы на вопросы читателей.</p><span class="openhint">Открыть подробности <b>＋</b></span></summary><div class="detail"><h4>Персонажи, вопросы и справочное бюро</h4><p>Канал используется не только для уведомлений о новых материалах. В его публикациях есть формат вопросов и ответов от лица персонажей, а также отдельные справочные материалы. В доступном превью упоминаются Дамаскин и Скарлет, а среди публикаций — карточки, посвящённые Мирону. Такой формат позволяет автору дополнять основную историю небольшими материалами о героях и поддерживать контакт с читателями. При этом отдельные ответы не следует автоматически считать частью основного сюжета: для этого нужно смотреть, как сам автор обозначает конкретную публикацию.</p><a class="source" href="https://t.me/savatty" target="_blank" rel="noopener">Открыть основной Telegram-канал</a></div></details>
+<details class="fact"><summary><span class="tag">03 / Art</span><h3>Скетчи и концепты</h3><p>Автор публикует рисунки, новые концепты и материалы по героям — в том числе зарисовки после встреч с читателями.</p><span class="openhint">Открыть подробности <b>＋</b></span></summary><div class="detail"><h4>Рисунки и концепт-арты</h4><p>В публикации о встрече с читательницей в Москве Холинайт показал серию скетчей персонажей. В перечне названы Тарасова, Фернандо, Дамаскин, Скарлет, Мирон, Пао, Герасим, Никола, Саваттий, Яков и Виктор. В других сообщениях канала встречаются отдельные концепты, например образ Фернандо в стилизованном сценическом костюме. Это примеры дополнительных визуальных материалов по вселенной, а не отдельные главы манги.</p><a class="source" href="https://t.me/savatty" target="_blank" rel="noopener">Открыть публикации в Telegram</a></div></details>
+<details class="fact"><summary><span class="tag">04 / Interview</span><h3>Интервью с Дмитрием Елисеевым</h3><p>В канале сообщалось об интервью Холинайта с автором «Каменного сердца».</p><span class="openhint">Открыть подробности <b>＋</b></span></summary><div class="detail"><h4>Интервью и общение с другими авторами</h4><p>В Telegram-канале Холинайта сообщалось, что он взял интервью у Дмитрия Елисеева, автора произведения «Каменное сердце». В том же сообщении отдельно выражена благодарность Solovei за оформление интервью. Этот эпизод можно описать как публичную творческую активность за пределами собственной манги: автор выступил не только создателем своего проекта, но и интервьюером, подготовившим материал о другом авторе. Содержание и полный текст интервью следует смотреть в исходной публикации канала.</p><a class="source" href="https://t.me/savatty" target="_blank" rel="noopener">Найти интервью в Telegram-канале</a></div></details>
+<details class="fact"><summary><span class="tag">05 / Recognition</span><h3>«Золотое перо соловья»</h3><p>«Святая Ночь» указана среди работ, отобранных для категории «Стиль года».</p><span class="openhint">Открыть подробности <b>＋</b></span></summary><div class="detail"><h4>Участие в категории «Стиль года»</h4><p>В посте канала со списком работ категории «Стиль года» указана «Святая ночь» автора Холинайта. В тексте публикации поясняется, что оценивался стиль произведения и то, насколько он соответствует его атмосфере, а не только техника рисунка. Важно различать отбор в категорию и итоговое место: публикация подтверждает присутствие работы в списке категории, но сама по себе не доказывает победу. На дату подготовки этой версии сайта результаты ещё не представлены как подтверждённые.</p><a class="source" href="https://t.me/savatty/2103" target="_blank" rel="noopener">Точный источник: пост №2103 ↗</a></div></details>
+<details class="fact"><summary><span class="tag">06 / Community</span><h3>Фан-встречи и читатели</h3><p>В канале публиковался рассказ о спонтанной встрече с читательницей и скетчах по её итогам.</p><span class="openhint">Открыть подробности <b>＋</b></span></summary><div class="detail"><h4>Встречи с аудиторией</h4><p>В одном из постов автор рассказывает о спонтанной фан-встрече с читательницей в Москве и показывает рисунки, сделанные по случаю встречи. В публикации перечислены персонажи, которых он зарисовал. Это небольшой, но конкретный пример взаимодействия автора с аудиторией вне цифровых площадок. Он также показывает, что канал служит своеобразным дневником проекта: там появляются не только анонсы, но и заметки о событиях вокруг манги.</p><a class="source" href="https://t.me/savatty" target="_blank" rel="noopener">Открыть Telegram-канал</a></div></details>
+</div></section>
+
+<section id="history"><div class="sec-head"><div class="no">04 / TIMELINE</div><div><h2>История<br>публикаций</h2><p class="intro">Хронология собрана по каталогам манги и официальной странице WEBTOON. Разные каталоги могут обновляться с задержкой, поэтому число глав может отличаться.</p></div></div>
+<div class="timeline">
+<div class="entry"><time>2021</time><div><h3>Начало выпуска «Святой Ночи»</h3><p>Каталоги манги указывают 2021 год как начало публикации проекта. В ранней части списка глав видны прологи и материалы первого тома, датированные осенью этого года. Поэтому 2021 год можно использовать как отправную точку истории публикации, хотя каталоги являются сторонними площадками и могут менять даты или порядок отображения.</p><p class="context">Что подтверждается: год начала в каталогах и наличие ранних выпусков первого тома. Точный день первой публикации в доступных сведениях не установлен.</p></div><a href="https://wss2.mangabuff.ru/manga/svyataya-noch" target="_blank" rel="noopener">Каталог глав ↗</a></div>
+<div class="entry"><time>2022—2024</time><div><h3>Переход к следующим томам</h3><p>В каталогах после ранних выпусков отражены главы второго и третьего томов. В списке встречаются не только основные главы, но и промежуточные или тематические выпуски. Это показывает, что проект развивался как последовательная серийная история, а не как единичный короткий комикс.</p><p class="context">Важно: доступные каталоги фиксируют структуру и порядок публикаций, но не дают полной помесячной хроники работы автора. Поэтому здесь не приписываются конкретные события или даты, которых нет в источниках.</p></div><a href="https://wss2.mangabuff.ru/manga/svyataya-noch" target="_blank" rel="noopener">Список публикаций ↗</a></div>
+<div class="entry"><time>2025—2026</time><div><h3>Продолжение серии и англоязычная площадка</h3><p>Каталоги продолжают показывать новые главы и материалы последующих томов. Параллельно у произведения появилась отдельная страница на WEBTOON под английским названием <i>The Holinight</i>. На ней автор указан как Дмитрий Калинов, а сама серия обозначена жанрами Fantasy и Thriller.</p><p class="context">На странице WEBTOON указаны два пролога: первый от 4 сентября 2026 года, второй от 6 октября 2026 года. Это даты публикаций именно на WEBTOON, а не дата начала оригинальной манги.</p></div><a href="https://www.webtoons.com/en/canvas/the-holinight/list?title_no=1170094" target="_blank" rel="noopener">Страница WEBTOON ↗</a></div>
+<div class="entry"><time>ПАРАЛЛЕЛЬНО</time><div><h3>Telegram как дневник проекта</h3><p>Telegram-канал «Святая Ночь» дополняет публикацию глав материалами о персонажах и мире: там появляются ответы на вопросы, скетчи, концепты, заметки о встречах с читателями и сообщения о творческих проектах. Благодаря этому канал отражает не только саму мангу, но и жизнь проекта вокруг неё.</p><p class="context">Это тематическая лента, а не отдельный этап, привязанный к одному году: публикации канала выходят в разные периоды.</p></div><a href="https://t.me/savatty" target="_blank" rel="noopener">Открыть канал ↗</a></div>
+</div></section>
+
+<section><div class="sec-head"><div class="no">05 / SOURCES</div><div><h2>Источники<br>и проверка</h2><p class="intro">Важные сведения сверяются с публичной страницей автора/серии и открытыми каталогами. Если источник не подтверждает конкретный факт, он не представлен на странице как установленный.</p></div></div>
+<div class="buttons"><a class="btn" href="https://t.me/savatty" target="_blank">Telegram / канал ↗</a><a class="btn" href="https://mangalib.me/ru/manga/svyataya-noc?section=chapters" target="_blank">MangaLib ↗</a><a class="btn" href="https://www.webtoons.com/en/canvas/the-holinight/list?title_no=1170094" target="_blank">WEBTOON ↗</a><a class="btn" href="https://wss2.mangabuff.ru/manga/svyataya-noch" target="_blank">MangaBuff ↗</a></div>
+</section></div>
+<footer class="footer"><div class="wrap"><div class="kicker">Official pages / Read & follow</div><h2>FOLLOW<br>THE NIGHT.</h2><div class="footgrid"><p>Официальные страницы автора и манги. Нажимай на нужную площадку, чтобы перейти к публикациям и главам.</p><div class="footlinks"><a href="https://t.me/savatty" target="_blank">Telegram автора ↗</a><a href="https://mangalib.me/ru/manga/svyataya-noc?section=chapters" target="_blank">MangaLib ↗</a><a href="https://www.webtoons.com/en/canvas/the-holinight/list?title_no=1170094" target="_blank">WEBTOON ↗</a></div></div><div class="copy"><span>HOLINIGHT — CREATOR DOSSIER</span><span>PC-FIRST EDITION / 2026</span></div></div></footer>
+<script>
+(function(){
+  const root=document.documentElement;
+  const toggle=document.getElementById('viewToggle');
+  let pc=false;
+  try{pc=localStorage.getItem('holinight-view')==='pc';}catch(e){}
+  function setView(value){
+    pc=value;
+    root.classList.toggle('pc-view',pc);
+    toggle.setAttribute('aria-pressed',String(pc));
+    toggle.textContent=pc?'АДАПТИВНАЯ ВЕРСИЯ ↗':'ПК-ВЕРСИЯ ↗';
+    try{localStorage.setItem('holinight-view',pc?'pc':'auto');}catch(e){}
+  }
+  setView(pc);
+  toggle.addEventListener('click',()=>setView(!pc));
+
+  const items=document.querySelectorAll('section,.entry,.panel,.stat,.fact,.manga,.footer .footgrid');
+  items.forEach(el=>el.classList.add('reveal'));
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+      });
+    },{threshold:.08});
+    items.forEach(el=>observer.observe(el));
+  }else{items.forEach(el=>el.classList.add('visible'));}
+})();
+</script></body></html>
